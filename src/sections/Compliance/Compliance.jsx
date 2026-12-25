@@ -5,7 +5,7 @@ import SplitHeading from '../../components/motion/SplitHeading'
 import WaveEdge from '../../components/motion/WaveEdge'
 import CheckList from '../../components/ui/CheckList'
 import { Columns, Section, Wrap } from '../../components/ui/Section'
-import { complianceChecks, RERA_NUMBER, RERA_PROJECT_URL, RERA_SITE, safetyChecks } from '../../data/project'
+import { complianceChecks, POSSESSION, RERA_NUMBER, RERA_PROJECT_URL, RERA_SITE, safetyChecks } from '../../data/project'
 import { gsap, MOTION_OK, useGSAP } from '../../lib/gsap'
 import { up } from '../../styles/theme'
 
@@ -82,7 +82,7 @@ export default function Compliance() {
             <p>
               Paras Darshan is registered with MahaRERA and the details are available at{' '}
               <a href={RERA_SITE} target="_blank" rel="noopener noreferrer">maharera.maharashtra.gov.in</a> under
-              registered projects. RERA possession date: 1 March 2031.
+              registered projects. Developer possession timeline: {POSSESSION}.
             </p>
             <p>
               Plot: CTS / Survey / Final Plot No. 2773, 2773/1 to 3, Eksar, Borivali, Mumbai Suburban 400066.

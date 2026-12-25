@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 import { footerNav } from '../../data/navigation'
-import { RERA_NUMBER, RERA_SITE, SALES_EMAIL } from '../../data/project'
+import { POSSESSION, RERA_NUMBER, RERA_SITE, SALES_EMAIL, SALES_HOURS } from '../../data/project'
 import { useChat } from '../../hooks/useChat'
 import { hover, up } from '../../styles/theme'
 import Logo from '../ui/Logo'
@@ -54,7 +54,7 @@ export default function Footer() {
         <Columns>
           <div>
             <Logo />
-            <About>Residential and commercial development in Mumbai. 15+ years, 5 lakh+ sq ft delivered.</About>
+            <About>Residential and commercial development in Mumbai. 15+ years, 5 lakh+ sq ft delivered, 2 lakh+ sq ft upcoming.</About>
           </div>
           <nav aria-label="Footer">
             <h2>Explore</h2>
@@ -67,10 +67,10 @@ export default function Footer() {
           <div>
             <h2>Paras Darshan</h2>
             <ul>
-              <li>SP Road, Daulat Nagar</li>
+              <li>SV Road, Daulat Nagar</li>
               <li>Borivali East, Mumbai 400066</li>
               <li>MahaRERA: {RERA_NUMBER}</li>
-              <li>RERA possession: 1 March 2031</li>
+              <li>Developer possession timeline: {POSSESSION}</li>
             </ul>
           </div>
           <div>
@@ -78,6 +78,7 @@ export default function Footer() {
             <ul>
               <li><button type="button" onClick={chat.open}>Chat with us</button></li>
               <li><a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a></li>
+              <li>{SALES_HOURS}</li>
             </ul>
           </div>
         </Columns>

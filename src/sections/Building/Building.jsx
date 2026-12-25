@@ -2,22 +2,22 @@ import { useRef, useState } from 'react'
 import EntryVeil from '../../components/motion/EntryVeil'
 import WaveEdge from '../../components/motion/WaveEdge'
 import SplitHeading from '../../components/motion/SplitHeading'
+import DaySky from '../../components/ui/DaySky'
 import FactList from '../../components/ui/FactList'
 import Picture from '../../components/ui/Picture'
-import { Caption, Columns, Lead, Section, Wrap } from '../../components/ui/Section'
-import SkyVideo from '../../components/ui/SkyVideo'
+import { Columns, Lead, Section, Wrap } from '../../components/ui/Section'
 import { buildingFacts, levels } from '../../data/project'
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import { glideTo } from '../../lib/smoothScroll'
 import { bandAt, toClipPath, toSvgPoints, TOWER } from '../../lib/towerBand'
-import { Copy, Impression, Levels, Night, Shade, Slide, Slides, Stage, Tower, Track } from './Building.styles'
+import { Copy, Impression, Levels, Shade, Slide, Slides, Stage, Tower, Track } from './Building.styles'
 
 const FIRST_BAND = bandAt(0)
 /** Middle of each level, as a share of the tower's height from the top. Same order as `levels`. */
 const LEVEL_CENTRES = [0.955, 0.84, 0.72, 0.45, 0.18]
 const SIZES = '(min-width: 900px) 50vw, 118vw'
 
-/** Climb the tower: each scroll step lights the next group of floors. */
+/** Climb the tower: each scroll step brings the next group of floors into full colour. */
 export default function Building() {
   const track = useRef(null)
   const tower = useRef(null)
@@ -78,9 +78,9 @@ export default function Building() {
   return (
     <>
       <Track ref={track} id="building" aria-label="The building">
-        <WaveEdge color="navy" />
+        <WaveEdge color="sky" />
         <Stage>
-          <Night><SkyVideo variant="night" /></Night>
+          <DaySky />
           <Tower ref={tower}>
             <Picture name="tower-cutout" sizes={SIZES} />
             <Picture ref={lit} name="tower-cutout" alt="" sizes={SIZES} style={{ clipPath: toClipPath(FIRST_BAND) }} />
@@ -111,24 +111,22 @@ export default function Building() {
             </Levels>
           </Copy>
           <Impression>Artist’s impression</Impression>
-          <EntryVeil color="navy" />
+          <EntryVeil color="sky" />
         </Stage>
       </Track>
       <Section $ground="navy" aria-label="Building dimensions">
+        <WaveEdge color="navy" />
         <Wrap>
           <Columns $columns="1fr 1.2fr">
             <div>
-              <SplitHeading width="11em">Only a few homes on each floor</SplitHeading>
+              <SplitHeading width="11em">Four homes per floor in each wing</SplitHeading>
               <Lead style={{ marginTop: 22 }}>
-                Homes start on the 7th floor, lifted above the street and the parking. Wing A has 3 homes per floor and
-                Wing B has 4, so each floor is shared by only a few homes.
+                Homes start on the 7th floor, lifted above the street and the parking. Wings A and B each have their own
+                lifts and staircase.
               </Lead>
             </div>
             <div>
               <FactList items={buildingFacts} cols={2} base={2} />
-              <Caption style={{ marginTop: 14 }}>
-                Separate lifts serve the commercial floors. One residential staircase.
-              </Caption>
             </div>
           </Columns>
         </Wrap>

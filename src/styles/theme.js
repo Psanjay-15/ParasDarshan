@@ -4,6 +4,8 @@ export const tokens = {
   'navy-hi': '#16253B',
   'navy-deep': '#060D17',
   'navy-label': '#0B1F3A',
+  sky: '#7FBCEA',
+  haze: '#EDF6FC',
   paper: '#F5F3EF',
   cream: '#EAE7E1',
   stone: '#CDBBAE',

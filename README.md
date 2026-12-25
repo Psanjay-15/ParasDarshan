@@ -15,7 +15,7 @@ npm run media    # rebuild responsive images from media-src/
 
 ```
 media-src/              master renders (input for `npm run media`)
-public/media/           generated images (960 / 1920 / 3840) and sky videos (1080 / 2160)
+public/media/           generated images (960 / 1920 / 3840)
 src/
   components/
     chat/               enquiry assistant (Saul) and lead form
@@ -39,7 +39,7 @@ Chat answers live in `src/data/chatKnowledge.js`.
 
 The current renders are 1600 px wide and the script enlarges them. To upgrade, put the 4K file in `media-src/` under the
 same name and run `npm run media`. Keep the framing of `tower-cutout.png`: the floor highlights in `src/lib/towerBand.js`
-are mapped to it. Sky videos are in `public/media/video/`.
+are mapped to it. The moving clouds are painted by `scripts/make-sky.mjs`; `scripts/make-hero-scene.mjs` puts the tower under that sky.
 
 ## Connecting enquiries
 
@@ -48,4 +48,4 @@ Until then the lead form opens the visitor's email app with a message to the sal
 
 ## Motion
 
-Visitors with "reduce motion" turned on get a still version: no smooth scroll, no zooms, no video playback.
+Visitors with "reduce motion" turned on get a still version: no smooth scroll, no zooms, no moving clouds.

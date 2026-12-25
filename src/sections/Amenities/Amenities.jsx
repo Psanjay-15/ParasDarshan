@@ -140,8 +140,7 @@ export default function Amenities() {
         <Copy>
           <h2>Gardens in the sky</h2>
           <p>
-            A rooftop of gardens, decks and lawns, an E-Deck on the 6th floor, and a banquet hall and gymnasium for
-            everyday life and celebrations.
+            Rooftop gardens, decks and lawns, plus a banquet hall, a gymnasium and indoor games.
           </p>
         </Copy>
         <Roll>

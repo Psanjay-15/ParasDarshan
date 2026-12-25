@@ -5,7 +5,7 @@ const Wrap = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  color: var(--warm);
+  color: inherit;
 
   svg { width: 36px; height: 32px; }
 `

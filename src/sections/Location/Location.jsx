@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import styled from 'styled-components'
 import SplitHeading from '../../components/motion/SplitHeading'
 import { Columns, Lead, Section, Wrap } from '../../components/ui/Section'
-import { MAP_EMBED, places } from '../../data/project'
+import { ADDRESS, LANDMARK, MAP_EMBED, places, SALES_HOURS } from '../../data/project'
 import { gsap, MOTION_OK, useGSAP } from '../../lib/gsap'
 import { up } from '../../styles/theme'
 
@@ -37,6 +37,8 @@ const Places = styled.div`
 
   ${up.sm} { grid-template-columns: 1fr 1fr; }
 
+  address { font-style: normal; grid-column: 1 / -1; max-width: 34em; }
+  address p + p { margin-top: 8px; }
   h3 { font-size: 1.125rem; margin-bottom: 10px; }
   li { padding: 10px 0; border-top: 1px solid var(--line-light); }
 `
@@ -94,6 +96,11 @@ export default function Location() {
         </Walk>
         <Columns $align="stretch">
           <Places>
+            <address>
+              <h3>Paras Darshan</h3>
+              <p>{ADDRESS}, Mumbai 400066. {LANDMARK}</p>
+              <p>{SALES_HOURS}.</p>
+            </address>
             {places.map(([heading, names]) => (
               <div key={heading}>
                 <h3>{heading}</h3>

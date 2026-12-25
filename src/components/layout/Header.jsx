@@ -6,7 +6,7 @@ import { ScrollTrigger, useGSAP } from '../../lib/gsap'
 import Button from '../ui/Button'
 import Logo from '../ui/Logo'
 import SectionLink from '../ui/SectionLink'
-import { Actions, Bar, Menu, MenuButton, Nav, Row } from './Header.styles'
+import { Actions, Bar, Brand, Menu, MenuButton, Nav, Row } from './Header.styles'
 
 export default function Header() {
   const [hidden, setHidden] = useState(false)
@@ -45,14 +45,16 @@ export default function Header() {
 
   return (
     <>
-      <Bar $hidden={hidden && !menuOpen} $solid={solid && !menuOpen}>
+      <Bar $hidden={hidden && !menuOpen} $solid={solid && !menuOpen} $light={solid || menuOpen}>
         <Row>
           <Nav aria-label="Main">
             {mainNav.map(({ id, label }) => (
               <SectionLink key={id} to={id}>{label}</SectionLink>
             ))}
           </Nav>
-          <SectionLink to="top" aria-label="Mandor Group, back to top" onClick={closeMenu}><Logo /></SectionLink>
+          <Brand $shown={solid || menuOpen}>
+            <SectionLink to="top" aria-label="Mandor Group, back to top" onClick={closeMenu}><Logo /></SectionLink>
+          </Brand>
           <Actions><Button type="button" onClick={chat.open}>Enquire</Button></Actions>
           <MenuButton
             ref={menuButton}

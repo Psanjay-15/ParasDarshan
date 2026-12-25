@@ -4,8 +4,8 @@ import { reducedMotion, up } from '../../styles/theme'
 export const Track = styled.section`
   position: relative;
   height: 440svh;
-  color: var(--warm);
-  background: var(--navy);
+  color: var(--navy-label);
+  background: var(--haze);
 `
 
 export const Stage = styled.div`
@@ -14,12 +14,6 @@ export const Stage = styled.div`
   height: 100svh;
   min-height: 560px;
   overflow: clip;
-`
-
-export const Night = styled.div`
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
 `
 
 /** Sized by width so the camera can travel from the shops to the roofline. */
@@ -35,19 +29,19 @@ export const Tower = styled.div`
   ${up.md} { left: auto; right: 4vw; margin: 0; width: min(50vw, 96svh); }
 
   img, svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  img:first-child { filter: brightness(0.34) saturate(0.7); }
-  polygon { fill: none; stroke: var(--rose-1); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  /* Floors that are not being described step back to a pale stone. */
+  img:first-child { filter: sepia(0.3) saturate(0.45) contrast(0.6) brightness(1.2); }
+  polygon { fill: none; stroke: var(--rose-4); stroke-width: 2; vector-effect: non-scaling-stroke; }
 `
 
 export const Shade = styled.div`
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--navy) 41%, transparent 56%);
+  background: linear-gradient(0deg, var(--haze) 41%, transparent 56%);
 
   ${up.md} {
     background:
-      linear-gradient(0deg, var(--navy) 1%, transparent 9%),
-      linear-gradient(90deg, var(--navy) 14%, rgba(11, 22, 38, 0.5) 46%, transparent 64%);
+      linear-gradient(0deg, var(--haze) 1%, transparent 9%);
   }
 `
 
@@ -55,7 +49,7 @@ export const Copy = styled.div`
   position: absolute;
   inset: auto var(--gutter) 78px;
 
-  > h2 { font-size: clamp(1.125rem, 1.7vw, 1.5rem); color: var(--rose-2); }
+  > h2 { font-size: clamp(1.125rem, 1.7vw, 1.5rem); }
 
   ${up.md} { inset: 0 auto 0 var(--gutter); width: 40vw; display: flex; flex-direction: column; justify-content: center; }
 `
@@ -78,9 +72,9 @@ export const Slide = styled.div`
   transition-delay: ${({ $active }) => ($active ? '0.16s' : '0s')};
   ${reducedMotion} { transition: none; }
 
-  .floor { font-family: var(--caps); font-size: clamp(2.75rem, 7vw, 7rem); line-height: 1.05; color: var(--rose-1); white-space: nowrap; }
+  .floor { font-family: var(--caps); font-size: clamp(2.75rem, 7vw, 7rem); line-height: 1.05; color: var(--navy-label); white-space: nowrap; }
   h3 { margin-top: 6px; font-size: clamp(1.25rem, 2.2vw, 2.125rem); }
-  p:last-child { max-width: 24em; margin-top: 10px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); color: var(--warm-soft); }
+  p:last-child { max-width: 24em; margin-top: 10px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
 `
 
 export const Levels = styled.ol`
@@ -96,11 +90,11 @@ export const Levels = styled.ol`
     font-size: 0.875rem;
     line-height: 1.2;
     text-align: left;
-    color: var(--warm-soft);
-    border-top: 2px solid var(--line-dark);
+    color: var(--navy-label);
+    border-top: 2px solid rgba(11, 31, 58, 0.28);
     transition: color 0.4s, border-color 0.4s;
   }
-  button[aria-current] { color: var(--rose-1); border-color: var(--rose-2); }
+  button[aria-current] { font-weight: 500; border-color: var(--rose-4); }
 `
 
 export const Impression = styled.p`
@@ -108,9 +102,9 @@ export const Impression = styled.p`
   ${up.md} {
     display: block;
     position: absolute;
-    right: var(--gutter);
-    bottom: 26px;
+    left: var(--gutter);
+    bottom: 22px;
     font-size: 0.875rem;
-    color: var(--warm-soft);
+    color: var(--navy-label);
   }
 `

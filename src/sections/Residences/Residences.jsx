@@ -101,7 +101,7 @@ export default function Residences() {
         </Columns>
         <Columns $columns="1.5fr 1fr" style={{ marginTop: 'clamp(48px, 6vw, 96px)' }}>
           <div>
-            <PriceHead>EOI value, starting from*</PriceHead>
+            <PriceHead>Approx. EOI value, starting from*</PriceHead>
             <Homes data-homes>
               {residences.map(({ id, name, note, areaLabel, price }, index) => (
                 <li key={id}>

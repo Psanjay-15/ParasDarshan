@@ -14,7 +14,7 @@ const SRC = 'media-src'
 const OUT = 'public/media/images'
 const WIDTHS = [960, 1920, 3840]
 // Portrait files are capped so they do not become needlessly tall.
-const MAX_WIDTH = { 'tower-cutout': 2240, tower: 2880 }
+const MAX_WIDTH = { 'tower-cutout': 2240, tower: 2880, 'hero-scene': 2880, 'tower-day': 2880 }
 
 await mkdir(OUT, { recursive: true })
 const files = (await readdir(SRC)).filter((file) => /\.(jpe?g|png|webp|tiff?)$/i.test(file))

@@ -57,7 +57,7 @@ export default function Gallery() {
               key={image}
               type="button"
               data-panel
-              $ratio={image === 'tower' ? '4 / 5' : `${images[image].width} / ${images[image].height}`}
+              $ratio={image === 'tower-day' ? '4 / 5' : `${images[image].width} / ${images[image].height}`}
               onClick={() => open(index)}
             >
               <span className="frame">

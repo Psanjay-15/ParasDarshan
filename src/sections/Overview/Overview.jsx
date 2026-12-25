@@ -49,17 +49,16 @@ export default function Overview() {
         <Columns $columns="1.35fr 1fr">
           <Story>
             <ScrubText className="story">
-              Paras Darshan is a single G+21 tower on SP Road, Daulat Nagar. 109 homes begin on the 7th floor, above
-              shops and offices, five levels of podium parking and a landscaped E-Deck, with gardens, a gym and a
-              banquet hall on the rooftop.
+              Paras Darshan is a G+21 tower with two wings on SV Road, Daulat Nagar. Homes begin on the 7th floor,
+              above shops, offices and five levels of ramp podium parking. Gardens, a jogging track and a
+              multipurpose turf fill the rooftop, and there is a banquet hall, a gymnasium and indoor games.
             </ScrubText>
             <ScrubText className="story">
-              Designed by Horizon Architects and Vastu-compliant, it is a redevelopment by Mandor Group on a
-              1,619 sq m plot.
+              Vastu-compliant, it is a redevelopment by Mandor Group on a 1,619 sq m plot.
             </ScrubText>
           </Story>
           <figure>
-            <Frame data-frame><Picture name="tower" sizes="(min-width: 900px) 40vw, 92vw" /></Frame>
+            <Frame data-frame><Picture name="tower-day" sizes="(min-width: 900px) 40vw, 92vw" /></Frame>
             <Caption as="figcaption" style={{ marginTop: 12 }}>Paras Darshan. Artist’s impression.</Caption>
           </figure>
         </Columns>

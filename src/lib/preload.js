@@ -13,7 +13,7 @@ export function heroReady() {
   const size = window.innerWidth < 900 ? 960 : 1920
   const assets = Promise.all([
     document.fonts.ready,
-    loadImage(imageUrl('tower-cutout', size)),
+    loadImage(imageUrl('hero-scene', size)),
     wait(1500),
   ])
   return Promise.race([assets, wait(4000)])

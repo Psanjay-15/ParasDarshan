@@ -5,7 +5,8 @@ export const CHAT_ENDPOINT = import.meta.env.VITE_CHAT_ENDPOINT ?? ''
 export const CHAT_EMBED = import.meta.env.VITE_CHAT_EMBED ?? ''
 
 export function findAnswer(message) {
-  const query = ` ${message.toLowerCase()} `
+  // Punctuation at the end of a word goes, so "OC?" matches " oc ". The comma in "1,16,64,000" stays.
+  const query = ` ${message.toLowerCase().replace(/[?!.,;:]+(?=\s|$)/g, '')} `
   return KNOWLEDGE.find(({ keywords }) => keywords.some((keyword) => query.includes(keyword))) ?? FALLBACK
 }
 

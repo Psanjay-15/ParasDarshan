@@ -5,9 +5,10 @@ export const Bar = styled.header`
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  color: var(--warm);
+  /* Navy over the day sky of the hero, light once the bar or the menu is dark. */
+  color: ${({ $light }) => ($light ? 'var(--warm)' : 'var(--navy-label)')};
   transform: translateY(${({ $hidden }) => ($hidden ? '-100%' : '0')});
-  transition: transform 0.6s var(--ease), background 0.5s var(--ease);
+  transition: transform 0.6s var(--ease), background 0.5s var(--ease), color 0.5s var(--ease);
   background: ${({ $solid }) => ($solid ? 'var(--navy)' : 'transparent')};
 
   &:focus-within { transform: none; }
@@ -21,6 +22,14 @@ export const Row = styled.div`
   padding-inline: var(--gutter);
 
   ${up.lg} { grid-template-columns: 1fr auto 1fr; }
+`
+
+/** The hero already carries the Mandor name at full size, so the small logo waits until that has scrolled away. */
+export const Brand = styled.div`
+  justify-self: start;
+  opacity: ${({ $shown }) => ($shown ? 1 : 0)};
+  visibility: ${({ $shown }) => ($shown ? 'visible' : 'hidden')};
+  transition: opacity 0.5s var(--ease), visibility 0.5s;
 `
 
 export const Nav = styled.nav`

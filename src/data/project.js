@@ -1,51 +1,59 @@
 /**
- * Approved project facts (fact sheet, Dec 2026). This is the only place page copy facts should be edited.
+ * Approved project facts (fact sheet of 25 Dec 2026). Page copy facts should be edited here.
  * Prices are EOI-phase values and must always be shown together with EOI_NOTE.
- * Do not add: rental returns, OC date, maintenance, bank list, clubhouse capacity, sales-office address or
- * timings, callback numbers, other projects, the 2+1 Jodi, or pricing beyond the values below.
+ *
+ * Facts the sheet marks "when asked" are answered by the chat (chatKnowledge.js) and stay off the page: number of
+ * homes, number of parking spots, lobby height, the levels of the banquet hall and gym, architects and consultants,
+ * the company name Man Viz Developers, maintenance, the 2+1 Jodi and other projects.
+ * Never state: rental returns, OC date, approved banks, clubhouse capacity or a call-back number.
  */
 export const RERA_NUMBER = 'PM1180002601819'
 export const RERA_SITE = 'https://maharera.maharashtra.gov.in'
 export const RERA_PROJECT_URL = 'https://maharerait.maharashtra.gov.in/public/project/view/67018'
 export const SALES_EMAIL = 'sales.mandorgroup@gmail.com'
+export const ADDRESS = 'SV Road, Daulat Nagar, Borivali East'
+export const LANDMARK = 'Near Borivali Phatak, next to the Uma Hotel building, on the site of the existing Anupam Sweets building.'
+export const SALES_HOURS = 'Sales team on site 7 days a week, 11 am to 6 pm'
+/** The developer's own timeline. It is not the completion date registered with MahaRERA, so never label it that way. */
+export const POSSESSION = 'December 2029'
 export const MAP_EMBED = 'https://www.google.com/maps?q=Daulat+Nagar,+Borivali+East,+Mumbai+400066&z=16&output=embed'
 
 export const keyFacts = [
-  ['Location', 'SP Road, Daulat Nagar, Borivali East'],
+  ['Location', ADDRESS],
   ['Station', '~300 m · 5-min walk'],
-  ['Tower', 'G+21 · one tower'],
-  ['Homes', '109 residences'],
+  ['Tower', 'G+21 · one tower, 2 wings'],
+  ['Homes', '7th to 21st floor'],
   ['Configurations', '1, 2, 3 BHK · 2+2 Jodi'],
-  ['Parking', '138 spots · 5 podium levels'],
-  ['RERA possession', '1 March 2031'],
+  ['Parking', '5 levels of ramp podium, plus surface parking'],
+  ['Developer possession timeline', POSSESSION],
   ['MahaRERA', RERA_NUMBER],
 ]
 
 /** Ground up, in the same order as the edges in lib/towerBand.js. */
 export const levels = [
-  { floor: 'G + 1st', title: 'Commercial', text: 'Shops and offices, served by their own separate lifts.' },
-  { floor: 'Podium', title: 'Ramp parking', text: 'Five levels with 138 car parking spots.' },
-  { floor: '6th', title: 'E-Deck', text: 'A landscaped amenity level between the parking and the homes.' },
-  { floor: '7th – 21st', title: 'Residences', text: '109 homes. Wing A has 3 homes per floor and Wing B has 4.' },
-  { floor: 'Rooftop', title: 'Amenities', text: 'Banquet hall, gymnasium, terrace garden, zen garden, yoga deck and more.' },
+  { floor: 'G + 1st', title: 'Commercial', text: 'Shops and offices on the ground and 1st floors.' },
+  { floor: 'Podium', title: 'Ramp parking', text: 'Five full levels of ramp podium parking, the highlight of the building.' },
+  { floor: 'Leisure', title: 'Gym and indoor games', text: 'A gymnasium and an indoor games area.' },
+  { floor: '7th – 21st', title: 'Residences', text: 'Two wings, A and B, with 4 homes per floor in each.' },
+  { floor: 'Rooftop', title: 'Amenities', text: 'Terrace garden, zen garden, yoga deck, jogging track, multipurpose turf and more.' },
 ]
 
 export const buildingFacts = [
-  ['Floor to floor', '10.15 ft'],
-  ['Floor to ceiling', '9.8 ft'],
-  ['Entrance lobby', '12.7 ft high'],
-  ['Residential lifts', '3, incl. 1 fire lift'],
+  ['Floor to floor (slab to slab)', '10.20 ft'],
+  ['Floor to ceiling', '9.8 ft clear'],
+  ['Lifts in each wing', '3: passenger, fire and stretcher'],
+  ['Staircases', '1 in each wing'],
 ]
 
 export const residences = [
   { id: '1bhk', name: '1 BHK', areas: [436], areaLabel: '~436 sq ft', price: '₹1.17 Cr' },
   { id: '2bhk', name: '2 BHK', areas: [664, 674, 741, 748], areaLabel: '~664 / 674 / 741 / 748 sq ft', price: '₹1.80 – 2.02 Cr' },
-  { id: '3bhk', name: '3 BHK', areas: [1000, 1100], areaLabel: '~1,000 / 1,100 sq ft', price: '₹2.90 – 3.19 Cr' },
+  { id: '3bhk', name: '3 BHK', areas: [1073, 1101, 1115], areaLabel: '~1,073 / 1,101 / 1,115 sq ft', price: '₹2.90 – 3.01 Cr' },
   { id: 'jodi', name: '2+2 Jodi', note: 'Two 2 BHK homes combined', areas: [1415], areaLabel: '~1,415 sq ft', price: '₹3.82 Cr' },
 ]
 
 export const EOI_NOTE =
-  '*EOI (Expression of Interest) phase pricing. All values are approximate and indicative, not final prices. Rate from ₹27,000 per sq ft, plus GST, stamp duty, registration and other charges; the exact breakup is shared by the sales team.'
+  '*EOI (Expression of Interest) phase pricing. All values are approximate and indicative, not final prices. Exclusive prices apply for those who give an EOI in this phase. Launch price ₹27,000 per sq ft, plus GST, stamp duty, registration and other charges; the exact breakup is shared by the sales team.'
 
 export const paymentFacts = [
   ['Payment plan', 'Construction-linked (CLP)'],
@@ -57,7 +65,7 @@ export const specifications = [
   'Piped gas',
   'Balconies of approx. 40 sq ft',
   'Video door phone in every home',
-  'CCTV and intercom',
+  'CCTV and intercom facility',
   'Delivered unfurnished, without false ceiling, ready for your own interiors',
 ]
 
@@ -69,12 +77,12 @@ export const livingHotspots = [
 ]
 
 export const amenities = [
-  'Banquet hall', 'Gymnasium', 'Clubhouse', 'Rooftop terrace garden', 'Zen garden', 'Yoga deck',
-  'Kids’ play area', 'Jogging track', 'Open lounge', 'Mini amphitheatre', 'Party lawn', 'E-Deck, 6th floor',
+  'Rooftop terrace garden', 'Zen garden', 'Yoga deck', 'Kids’ play area', 'Jogging track', 'Open lounge',
+  'Mini amphitheatre', 'Party lawn', 'Multipurpose turf / court', 'Gazebo', 'Banquet hall', 'Gymnasium', 'Indoor games',
 ]
 
 export const gallery = [
-  { image: 'tower', caption: 'Elevation', focus: '50% 30%' },
+  { image: 'tower-day', caption: 'Elevation', focus: '50% 30%' },
   { image: 'lobby', caption: 'Entrance lobby' },
   { image: 'balconies', caption: 'Balconies' },
   { image: 'living', caption: 'Living room' },
@@ -93,13 +101,12 @@ export const complianceChecks = [
   'Commencement Certificate received up to plinth level',
   'No pending litigation',
   'Not in a CRZ, green, forest or no-development zone',
-  'Vastu-compliant design by Horizon Architects',
+  'Vastu-compliant design',
 ]
 
 export const safetyChecks = [
   'Fire-fighting system, fire lift and refuge areas',
   'Sewage treatment plant (STP)',
-  'Single entry and exit',
   'Accessibility ramps',
   'No history of water-logging at the site',
 ]
