@@ -1,5 +1,5 @@
 /**
- * Paints the moving clouds of the day sky: a strip with a few soft clouds on a transparent background, at a true 4K.
+ * Paints the moving clouds of the day sky: a strip with soft clouds on a transparent background, at a true 4K.
  * Its left and right edges join, so DaySky.jsx can let it drift across the screen without a visible seam.
  * The blue itself is a CSS gradient, so it is perfectly clean at any size.
  *
@@ -15,9 +15,22 @@ const OUT = 'public/media/images/sky-day-clouds'
 
 // Centre x, centre y, half width, half height (px), strength 0-1, shape number.
 const CLOUDS = [
-  [620, 420, 470, 130, 0.95, 11],
-  [1900, 860, 330, 85, 0.8, 64],
-  [2980, 330, 560, 120, 0.85, 43],
+  // high
+  [620, 400, 620, 175, 0.95, 11],
+  [1680, 300, 580, 165, 0.95, 77],
+  [2330, 190, 400, 115, 0.85, 35],
+  [2990, 340, 680, 165, 0.9, 43],
+  [3700, 250, 480, 140, 0.9, 7],
+  // middle
+  [1150, 700, 700, 195, 0.95, 118],
+  [1950, 820, 440, 120, 0.85, 64],
+  [2620, 690, 680, 185, 0.95, 125],
+  [3480, 800, 620, 170, 0.9, 140],
+  [230, 860, 580, 165, 0.9, 58],
+  // low
+  [900, 1130, 520, 125, 0.8, 103],
+  [2150, 1140, 560, 130, 0.8, 22],
+  [3150, 1160, 480, 115, 0.75, 131],
 ]
 
 const random = (x, y, seed) => {
@@ -76,10 +89,13 @@ for (const [cx, cy, halfWidth, halfHeight, strength, seed] of CLOUDS) {
       const above = thickness(dx - halfHeight * 0.22, dy - halfHeight * 0.4, halfWidth, halfHeight, seed, 4)
       const shade = above * body * 0.6
       const i = (y * WIDTH + ((cx + dx + WIDTH) % WIDTH)) * 4
-      pixels[i] = 255 - 62 * shade
-      pixels[i + 1] = 255 - 38 * shade
-      pixels[i + 2] = 255 - 16 * shade
-      pixels[i + 3] = 255 * strength * body
+      // Laid over whatever is already there, so clouds that overlap melt into each other.
+      const alpha = strength * body
+      const behind = (pixels[i + 3] / 255) * (1 - alpha)
+      const total = alpha + behind
+      const tint = [255 - 62 * shade, 255 - 38 * shade, 255 - 16 * shade]
+      for (let k = 0; k < 3; k += 1) pixels[i + k] = Math.round((tint[k] * alpha + pixels[i + k] * behind) / total)
+      pixels[i + 3] = Math.round(255 * total)
     }
   }
 }

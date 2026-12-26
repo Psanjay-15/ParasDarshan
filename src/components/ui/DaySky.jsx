@@ -25,7 +25,7 @@ const Clouds = styled.div`
   width: calc(100% + var(--strip));
   height: calc(var(--strip) * 0.3646);
   background: url(${dayClouds(1920)}) 0 0 / var(--strip) 100% repeat-x;
-  opacity: ${({ $far }) => ($far ? 0.5 : 0.95)};
+  opacity: ${({ $far }) => ($far ? 0.65 : 0.95)};
   animation: ${drift} ${({ $far }) => ($far ? 120 : 85)}s linear infinite;
   will-change: transform;
 
@@ -35,7 +35,7 @@ const Clouds = styled.div`
   ${reducedMotion} { animation: none; }
 `
 
-/** Clear light-blue sky with a few clouds drifting across, near ones faster than far ones. Moves only while visible. */
+/** Light-blue sky with clouds drifting across, near ones faster than far ones. Moves only while visible. */
 export default function DaySky() {
   const ref = useRef(null)
 
